@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | A-Smile Dental Clinic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1F2937;
+            background-color: #FFFFFF;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.25rem;
+            line-height: 1.3;
+        }
+
+        h3 {
+            font-size: 1.875rem;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 50;
+            background-color: white;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: #1F2937;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.125rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: none;
+        }
+
+        @media (min-width: 640px) {
+            .logo-text {
+                display: inline;
+            }
+        }
+
+        .nav-menu {
+            display: none;
+            gap: 0.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .nav-menu {
+                display: flex;
+            }
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            color: #4B5563;
+            font-weight: 500;
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #0D9488;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #0D9488;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            padding: 0.625rem 1.5rem;
+            background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (min-width: 768px) {
+            .cta-button {
+                display: inline-block;
+            }
+        }
+
+        .cta-button:hover {
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+            transform: scale(1.05);
+        }
+
+        .menu-toggle {
+            display: block;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .menu-toggle {
+                display: none;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 3rem 1rem;
+            background: linear-gradient(135deg, #F0FDFA 0%, #FFFFFF 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #4B5563;
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            padding: 2rem 1rem;
+            background-color: white;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .filter-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .filter-label {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .filter-btn {
+            padding: 0.625rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: #F3F4F6;
+            color: #4B5563;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%);
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-btn:hover:not(.active) {
+            background-color: #E5E7EB;
+        }
+
+        /* Services Grid */
+        .services-section {
+            padding: 5rem 1rem;
+            background-color: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .service-card {
+            padding: 2rem;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, #F9FAFB 0%, #FFFFFF 100%);
+            border: 1px solid #E5E7EB;
+            transition: all 0.3s;
+            cursor: pointer;
+            animation: slideUp 0.7s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-card:hover {
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+            border-color: #A7F3D0;
+            transform: scale(1.05);
+        }
+
+        .service-icon {
+            font-size: 3.75rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.25);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: #111827;
+        }
+
+        .service-card p {
+            color: #4B5563;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .price-duration {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-top: 1px solid #E5E7EB;
+            border-bottom: 1px solid #E5E7EB;
+            margin: 1rem 0;
+        }
+
+        .price-item, .duration-item {
+            text-align: left;
+        }
+
+        .price-item p:first-child, .duration-item p:first-child {
+            font-size: 0.875rem;
+            color: #9CA3AF;
+            margin-bottom: 0.25rem;
+        }
+
+        .price {
+            font-size: 1.875rem;
+            font-weight: bold;
+            color: #0D9488;
+        }
+
+        .duration {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .benefits {
+            margin-bottom: 1rem;
+        }
+
+        .benefits p {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .benefits ul {
+            list-style: none;
+        }
+
+        .benefits li {
+            font-size: 0.875rem;
+            color: #4B5563;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .benefits li::before {
+            content: '✓';
+            color: #0D9488;
+            font-weight: bold;
+        }
+
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #0D9488;
+            font-weight: 600;
+            text-decoration: none;
+            transition: gap 0.3s;
+            padding-top: 1rem;
+            border-top: 1px solid #E5E7EB;
+        }
+
+        .service-link:hover {
+            gap: 0.75rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 1rem;
+            background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%);
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 42rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button-white {
+            padding: 1rem 2rem;
+            background-color: white;
+            color: #0D9488;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button-white:hover {
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111827;
+            color: #E5E7EB;
+            padding: 4rem 1rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .footer-section h3 {
+            color: white;
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section a {
+            color: #9CA3AF;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.875rem;
+        }
+
+        .footer-section a:hover {
+            color: #0D9488;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.875rem;
+            color: #9CA3AF;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">A</div>
+                <span class="logo-text">Aseel-Smile</span>
+            </a>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="prices.html" class="nav-link">Prices</a>
+                <a href="team.html" class="nav-link">Team</a>
+                <a href="why-us.html" class="nav-link">Why Us</a>
+                <a href="dental-solution.html" class="nav-link">Dental Solutions</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <a href="contact.html" class="cta-button">Book Now</a>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Our Services</h1>
+            <p>Comprehensive dental care solutions tailored to meet your unique needs and goals</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="filter-container">
+            <div class="filter-label">
+                <span>🔍</span>
+                <span>Filter by Category:</span>
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterServices('all')">All Services</button>
+                <button class="filter-btn" onclick="filterServices('cosmetic')">Cosmetic</button>
+                <button class="filter-btn" onclick="filterServices('preventive')">Preventive</button>
+                <button class="filter-btn" onclick="filterServices('restorative')">Restorative</button>
+                <button class="filter-btn" onclick="filterServices('orthodontics')">Orthodontics</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="services-section">
+        <div class="container">
+            <div class="services-grid" id="servicesGrid">
+                <!-- Services will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Get Started?</h2>
+            <p>Schedule your appointment today and let us help you achieve your dental goals</p>
+            <a href="contact.html" class="cta-button-white">Book Appointment →</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo" style="margin-bottom: 1rem;">
+                        <div class="logo-icon">B</div>
+                        <span style="color: white; font-size: 1.5rem; font-weight: bold;">B-Smile</span>
+                    </div>
+                    <p style="color: #9CA3AF; font-size: 0.875rem;">Professional dental care with modern techniques to ensure a healthy and confident smile.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="prices.html">Prices</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="why-us.html">Why Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="prices.html?service=teeth-polishing">Teeth Polishing</a></li>
+                        <li><a href="prices.html?service=teeth-whitening">Professional Whitening</a></li>
+                        <li><a href="prices.html?service=dental-cleaning">Dental Cleaning</a></li>
+                        <li><a href="prices.html?service=cavity-filling">Cavity Filling</a></li>
+                        <li><a href="prices.html?service=root-canal">Root Canal Treatment</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="tel:+970567677449">+970567677449</a></li>
+                        <li><a href="mailto:aseel@bsmileclinic.com">aseel@bsmileclinic.com</a></li>
+                        <li><a href="#">Naser Street, </a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 A-Smile Dental Clinic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const services = [
+            {
+                id: 'teeth-polishing',
+                name: 'Teeth Polishing',
+                description: 'Professional teeth polishing to remove stains and restore natural shine',
+                icon: '✨',
+                category: 'cosmetic',
+                price: 75,
+                duration: '30 minutes',
+                benefits: ['Removes surface stains', 'Restores natural shine', 'Improves oral hygiene', 'Freshens breath']
+            },
+            {
+                id: 'teeth-whitening',
+                name: 'Professional Teeth Whitening',
+                description: 'Advanced whitening treatment for a brighter, more confident smile',
+                icon: '⚪',
+                category: 'cosmetic',
+                price: 200,
+                duration: '60 minutes',
+                benefits: ['Visibly whiter teeth', 'Long-lasting results', 'Safe and effective', 'Professional-grade treatment']
+            },
+            {
+                id: 'dental-cleaning',
+                name: 'Professional Dental Cleaning',
+                description: 'Deep cleaning to remove tartar and plaque buildup',
+                icon: '🧹',
+                category: 'preventive',
+                price: 120,
+                duration: '45 minutes',
+                benefits: ['Removes tartar and plaque', 'Prevents gum disease', 'Improves oral health', 'Freshens breath']
+            },
+            {
+                id: 'cavity-filling',
+                name: 'Cavity Filling',
+                description: 'Restore damaged teeth with tooth-colored composite fillings',
+                icon: '🦷',
+                category: 'restorative',
+                price: 150,
+                duration: '30-45 minutes',
+                benefits: ['Restores tooth structure', 'Prevents further decay', 'Natural appearance', 'Durable solution']
+            },
+            {
+                id: 'root-canal',
+                name: 'Root Canal Treatment',
+                description: 'Save infected teeth with advanced endodontic treatment',
+                icon: '⚕️',
+                category: 'restorative',
+                price: 500,
+                duration: '90 minutes',
+                benefits: ['Saves natural tooth', 'Eliminates pain', 'Prevents infection spread', 'Long-term solution']
+            },
+            {
+                id: 'teeth-braces',
+                name: 'Orthodontic Braces',
+                description: 'Straighten your teeth with modern bracing systems',
+                icon: '📐',
+                category: 'orthodontics',
+                price: 3500,
+                duration: '18-24 months',
+                benefits: ['Straighter teeth', 'Improved bite', 'Better oral health', 'Enhanced confidence']
+            },
+            {
+                id: 'tooth-implant',
+                name: 'Dental Implants',
+                description: 'Replace missing teeth with permanent, natural-looking implants',
+                icon: '🔩',
+                category: 'restorative',
+                price: 1200,
+                duration: '3-6 months',
+                benefits: ['Permanent solution', 'Looks natural', 'Improves functionality', 'Prevents bone loss']
+            },
+            {
+                id: 'teeth-extraction',
+                name: 'Tooth Extraction',
+                description: 'Safe and painless tooth extraction when necessary',
+                icon: '🪥',
+                category: 'restorative',
+                price: 200,
+                duration: '20-30 minutes',
+                benefits: ['Painless procedure', 'Quick recovery', 'Prevents complications', 'Expert care']
+            },
+            {
+                id: 'gum-treatment',
+                name: 'Gum Disease Treatment',
+                description: 'Advanced treatment for gum disease and periodontal issues',
+                icon: '🌿',
+                category: 'preventive',
+                price: 250,
+                duration: '60 minutes',
+                benefits: ['Treats gum disease', 'Prevents tooth loss', 'Improves gum health', 'Reduces inflammation']
+            },
+            {
+                id: 'teeth-bonding',
+                name: 'Teeth Bonding',
+                description: 'Cosmetic bonding to repair chips, cracks, and gaps',
+                icon: '💎',
+                category: 'cosmetic',
+                price: 180,
+                duration: '30-60 minutes',
+                benefits: ['Repairs damage', 'Closes gaps', 'Natural appearance', 'Quick procedure']
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function renderServices(filter = 'all') {
+            const grid = document.getElementById('servicesGrid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' ? services : services.filter(s => s.category === filter);
+
+            filtered.forEach((service, index) => {
+                const card = document.createElement('div');
+                card.className = 'service-card';
+                card.style.animationDelay = `${index * 50}ms`;
+                card.innerHTML = `
+                    <div class="service-icon">${service.icon}</div>
+                    <h3>${service.name}</h3>
+                    <p>${service.description}</p>
+                    <div class="price-duration">
+                        <div class="price-item">
+                            <p>Price</p>
+                            <div class="price">$${service.price}</div>
+                        </div>
+                        <div class="duration-item">
+                            <p>Duration</p>
+                            <div class="duration">${service.duration}</div>
+                        </div>
+                    </div>
+                    <div class="benefits">
+                        <p>Benefits:</p>
+                        <ul>
+                            ${service.benefits.slice(0, 2).map(b => `<li>${b}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <a href="prices.html?service=${service.id}" class="service-link">View Pricing →</a>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterServices(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            renderServices(category);
+        }
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Initial render
+        renderServices();
+    </script>
+</body>
+</html>

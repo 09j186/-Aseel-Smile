@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Solutions | A-Smile Dental Clinic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1F2937;
+            background-color: #FFFFFF;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.25rem;
+            line-height: 1.3;
+        }
+
+        h3 {
+            font-size: 1.875rem;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 50;
+            background-color: white;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: #1F2937;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.125rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: none;
+        }
+
+        @media (min-width: 640px) {
+            .logo-text {
+                display: inline;
+            }
+        }
+
+        .nav-menu {
+            display: none;
+            gap: 0.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .nav-menu {
+                display: flex;
+            }
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            color: #4B5563;
+            font-weight: 500;
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #0D9488;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #0D9488;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            padding: 0.625rem 1.5rem;
+            background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (min-width: 768px) {
+            .cta-button {
+                display: inline-block;
+            }
+        }
+
+        .cta-button:hover {
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+            transform: scale(1.05);
+        }
+
+        .menu-toggle {
+            display: block;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .menu-toggle {
+                display: none;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 3rem 1rem;
+            background: linear-gradient(135deg, #F0FDFA 0%, #FFFFFF 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #4B5563;
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+
+        /* Solutions Section */
+        .solutions-section {
+            padding: 5rem 1rem;
+            background-color: white;
+        }
+
+        .solution-item {
+            margin-bottom: 4rem;
+            animation: slideUp 0.7s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .solution-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .solution-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .solution-content h2 {
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+
+        .solution-content p {
+            font-size: 1.125rem;
+            color: #4B5563;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .services-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .services-list li {
+            padding: 0.75rem 0;
+            color: #4B5563;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .services-list li:last-child {
+            border-bottom: none;
+        }
+
+        .services-list li::before {
+            content: '✓';
+            color: #0D9488;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .btn-primary {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.2);
+            transform: scale(1.05);
+        }
+
+        .reverse {
+            direction: rtl;
+        }
+
+        .reverse > * {
+            direction: ltr;
+        }
+
+        /* Process Section */
+        .process-section {
+            padding: 5rem 1rem;
+            background: linear-gradient(135deg, #F0FDFA 0%, #FFFFFF 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+
+        .section-title p {
+            font-size: 1.125rem;
+            color: #4B5563;
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .process-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .process-card {
+            padding: 2rem;
+            border-radius: 0.75rem;
+            background: white;
+            border: 1px solid #E5E7EB;
+            text-align: center;
+            transition: all 0.3s;
+            animation: slideUp 0.7s ease-out forwards;
+            opacity: 0;
+        }
+
+        .process-card:hover {
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+            border-color: #A7F3D0;
+        }
+
+        .process-number {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        .process-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: #111827;
+        }
+
+        .process-card p {
+            color: #4B5563;
+            font-size: 0.875rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 1rem;
+            background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%);
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 42rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button-white {
+            padding: 1rem 2rem;
+            background-color: white;
+            color: #0D9488;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button-white:hover {
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111827;
+            color: #E5E7EB;
+            padding: 4rem 1rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .footer-section h3 {
+            color: white;
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section a {
+            color: #9CA3AF;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.875rem;
+        }
+
+        .footer-section a:hover {
+            color: #0D9488;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.875rem;
+            color: #9CA3AF;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">A</div>
+                <span class="logo-text">Aseel-Smile</span>
+            </a>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="prices.html" class="nav-link">Prices</a>
+                <a href="team.html" class="nav-link">Team</a>
+                <a href="why-us.html" class="nav-link">Why Us</a>
+                <a href="dental-solution.html" class="nav-link">Dental Solutions</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <a href="contact.html" class="cta-button">Book Now</a>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Dental Solutions</h1>
+            <p>Comprehensive dental solutions tailored to address your specific needs and goals</p>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="solutions-section">
+        <div class="container">
+            <!-- Solution 1 -->
+            <div class="solution-item" style="animation-delay: 0s;">
+                <div class="solution-grid">
+                    <div class="solution-image">🦷</div>
+                    <div class="solution-content">
+                        <h2>Complete Smile Makeover</h2>
+                        <p>Transform your entire smile with our comprehensive makeover package. We combine cosmetic and restorative procedures to achieve your dream smile.</p>
+                        <ul class="services-list">
+                            <li>Professional teeth whitening</li>
+                            <li>Cosmetic bonding</li>
+                            <li>Veneers placement</li>
+                            <li>Smile design consultation</li>
+                        </ul>
+                        <a href="contact.html" class="btn-primary">Learn More & Schedule →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solution 2 -->
+            <div class="solution-item" style="animation-delay: 200ms;">
+                <div class="solution-grid reverse">
+                    <div class="solution-image">🦷</div>
+                    <div class="solution-content">
+                        <h2>Implant & Restoration</h2>
+                        <p>Replace missing teeth with permanent, natural-looking dental implants. Our expert team ensures optimal results and functionality.</p>
+                        <ul class="services-list">
+                            <li>Implant placement</li>
+                            <li>Crown restoration</li>
+                            <li>Bone grafting (if needed)</li>
+                            <li>Long-term follow-up care</li>
+                        </ul>
+                        <a href="contact.html" class="btn-primary">Learn More & Schedule →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solution 3 -->
+            <div class="solution-item" style="animation-delay: 400ms;">
+                <div class="solution-grid">
+                    <div class="solution-image">🦷</div>
+                    <div class="solution-content">
+                        <h2>Orthodontic Treatment</h2>
+                        <p>Achieve a perfectly aligned smile with our modern orthodontic solutions. Choose from traditional braces or invisible aligners.</p>
+                        <ul class="services-list">
+                            <li>Traditional braces</li>
+                            <li>Invisible aligners</li>
+                            <li>Bite correction</li>
+                            <li>Retention planning</li>
+                        </ul>
+                        <a href="contact.html" class="btn-primary">Learn More & Schedule →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solution 4 -->
+            <div class="solution-item" style="animation-delay: 600ms;">
+                <div class="solution-grid reverse">
+                    <div class="solution-image">🦷</div>
+                    <div class="solution-content">
+                        <h2>Gum Disease Treatment</h2>
+                        <p>Advanced treatment for gum disease and periodontal issues. Restore your gum health and prevent tooth loss.</p>
+                        <ul class="services-list">
+                            <li>Deep cleaning (scaling)</li>
+                            <li>Root planing</li>
+                            <li>Periodontal therapy</li>
+                            <li>Maintenance program</li>
+                        </ul>
+                        <a href="contact.html" class="btn-primary">Learn More & Schedule →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Treatment Process</h2>
+                <p>Every solution follows a structured approach to ensure optimal results</p>
+            </div>
+
+            <div class="process-grid">
+                <div class="process-card" style="animation-delay: 0s;">
+                    <div class="process-number">1</div>
+                    <h3>Assessment</h3>
+                    <p>Comprehensive evaluation of your dental health and goals</p>
+                </div>
+                <div class="process-card" style="animation-delay: 100ms;">
+                    <div class="process-number">2</div>
+                    <h3>Planning</h3>
+                    <p>Customized treatment plan tailored to your needs</p>
+                </div>
+                <div class="process-card" style="animation-delay: 200ms;">
+                    <div class="process-number">3</div>
+                    <h3>Treatment</h3>
+                    <p>Expert execution of your personalized plan</p>
+                </div>
+                <div class="process-card" style="animation-delay: 300ms;">
+                    <div class="process-number">4</div>
+                    <h3>Maintenance</h3>
+                    <p>Ongoing care and support for lasting results</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Transform Your Smile?</h2>
+            <p>Schedule a consultation today and discover the perfect dental solution for you</p>
+            <a href="contact.html" class="cta-button-white">Schedule Consultation →</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo" style="margin-bottom: 1rem;">
+                        <div class="logo-icon">B</div>
+                        <span style="color: white; font-size: 1.5rem; font-weight: bold;">B-Smile</span>
+                    </div>
+                    <p style="color: #9CA3AF; font-size: 0.875rem;">Professional dental care with modern techniques to ensure a healthy and confident smile.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="prices.html">Prices</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="why-us.html">Why Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="prices.html?service=teeth-polishing">Teeth Polishing</a></li>
+                        <li><a href="prices.html?service=teeth-whitening">Professional Whitening</a></li>
+                        <li><a href="prices.html?service=dental-cleaning">Dental Cleaning</a></li>
+                        <li><a href="prices.html?service=cavity-filling">Cavity Filling</a></li>
+                        <li><a href="prices.html?service=root-canal">Root Canal Treatment</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="tel:+15551234567">+1 (555) 123-4567</a></li>
+                        <li><a href="mailto:info@bsmileclinic.com">info@bsmileclinic.com</a></li>
+                        <li><a href="#">123 Dental Street, NY 10001</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 B-Smile Dental Clinic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+        });
+    </script>
+</body>
+</html>
